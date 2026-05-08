@@ -11,6 +11,7 @@ import { createRuler } from './scene/ruler.js';
 import { createHighlighter } from './interaction/highlight.js';
 import { buildHud } from './hud/hud.js';
 import { buildColorRampPanel } from './hud/colorRampUi.js';
+import { buildLegend } from './hud/legend.js';
 
 const canvas = document.getElementById('scene');
 const { renderer, labelRenderer, scene, camera, controls } = createScene(canvas);
@@ -90,6 +91,8 @@ async function tryLoad(url, stride) {
     : { toggle: () => {} };
 
   attachCoordReadout({ renderer, camera, hud });
+
+  buildLegend();
 
   buildColorRampPanel({
     onChange: ({ zMin, zMax }) => {
