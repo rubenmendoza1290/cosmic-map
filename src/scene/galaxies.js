@@ -2,6 +2,29 @@ import * as THREE from 'three';
 import { viridis } from '../util/viridis.js';
 import { COLOR_MODES, SIZE_MODES } from '../data/colorRamp.js';
 
+let cachedSprite = null;
+function galaxySpriteTexture() {
+  if (cachedSprite) return cachedSprite;
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0.00, 'rgba(255,255,255,1.00)');
+  g.addColorStop(0.18, 'rgba(255,250,235,0.85)');
+  g.addColorStop(0.40, 'rgba(255,230,190,0.32)');
+  g.addColorStop(0.75, 'rgba(255,210,170,0.06)');
+  g.addColorStop(1.00, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  cachedSprite = tex;
+  return tex;
+}
+
 /**
  * Build a Points mesh from a packed [SGX, SGY, SGZ, K_or_M, z] catalog.
  * stride must be 5.
@@ -39,11 +62,15 @@ export function createGalaxyPoints({ data, count }, opts = {}) {
   geom.setAttribute('galaxyId', new THREE.BufferAttribute(ids, 1));
 
   const mat = new THREE.PointsMaterial({
-    size: opts.size ?? 1.5,
+    size: opts.size ?? 3.0,
     sizeAttenuation: true,
     vertexColors: true,
     transparent: true,
-    opacity: opts.opacity ?? 0.9,
+    opacity: opts.opacity ?? 0.95,
+    map: galaxySpriteTexture(),
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    alphaTest: 0.01,
   });
 
   const points = new THREE.Points(geom, mat);
@@ -82,9 +109,9 @@ export function recolorPoints(points, catalog, colorMode, opts = {}) {
 export function resizePoints(points, sizeMode) {
   const fn = SIZE_MODES[sizeMode]?.fn ?? SIZE_MODES.constant.fn;
   if (sizeMode === 'constant') {
-    points.material.size = 1.5;
+    points.material.size = 3.0;
   } else {
-    points.material.size = fn({ absMag: -20 });
+    points.material.size = fn({ absMag: -20 }) * 2;
   }
   points.material.needsUpdate = true;
 }

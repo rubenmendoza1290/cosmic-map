@@ -34,8 +34,8 @@ async function tryLoad(url, stride) {
     fetch('/data/structures.json').then((r) => (r.ok ? r.json() : { structures: [] })),
   ]);
 
-  if (twomrs.count) scene.add(createGalaxyPoints(twomrs, { name: '2mrs', size: 1.0 }));
-  if (cf4.count) scene.add(createGalaxyPoints(cf4, { name: 'cf4', size: 1.5, opacity: 0.7 }));
+  if (twomrs.count) scene.add(createGalaxyPoints(twomrs, { name: '2mrs', size: 2.5 }));
+  if (cf4.count) scene.add(createGalaxyPoints(cf4, { name: 'cf4', size: 3.5, opacity: 0.85 }));
   if (filaments.count) scene.add(createFilamentMesh(filaments));
 
   const highlighter = createHighlighter({ scene, twomrs, cf4 });

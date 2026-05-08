@@ -86,6 +86,26 @@
       "citation": "Einasto+2001"
     },
     {
+      "id": "hydra_supercluster",
+      "name": "Hydra Supercluster",
+      "type": "supercluster",
+      "shape": "sphere",
+      "center_mpc": [-35, 30, -35],
+      "radius_mpc": 18,
+      "color": "#ec407a",
+      "citation": "Tully+1987"
+    },
+    {
+      "id": "pavo_indus",
+      "name": "Pavo-Indus Supercluster",
+      "type": "supercluster",
+      "shape": "sphere",
+      "center_mpc": [-42, -50, 24],
+      "radius_mpc": 25,
+      "color": "#4db6ac",
+      "citation": "Tully+1987"
+    },
+    {
       "id": "bootes_void",
       "name": "Bootes Void",
       "type": "void",
@@ -118,6 +138,28 @@
       "color": "#ff6f00",
       "citation": "Bohringer+2025",
       "detailed": true
+    },
+    {
+      "id": "pisces_cetus_complex",
+      "name": "Pisces-Cetus Supercluster Complex",
+      "type": "filament",
+      "shape": "ellipsoid",
+      "center_mpc": [-10, -180, -30],
+      "semi_axes_mpc": [180, 80, 60],
+      "rotation_deg": [0, 0, 15],
+      "color": "#9fa8da",
+      "citation": "Tully1986"
+    },
+    {
+      "id": "south_pole_wall",
+      "name": "South Pole Wall",
+      "type": "filament",
+      "shape": "ellipsoid",
+      "center_mpc": [-100, -150, -50],
+      "semi_axes_mpc": [220, 70, 50],
+      "rotation_deg": [0, 25, 60],
+      "color": "#b39ddb",
+      "citation": "Pomarede+2020"
     },
     {
       "id": "hercules_corona_borealis_wall",
