@@ -23,3 +23,16 @@ button:hover { background: #1c1c28; }
 .tooltip { position: fixed; padding: 6px 8px; background: rgba(20, 20, 28, 0.95);
   border: 1px solid #3a3a4a; border-radius: 4px; font-size: 11px; pointer-events: none;
   max-width: 280px; line-height: 1.4; z-index: 100; white-space: pre-line; }
+
+.label { font: 11px ui-monospace, Menlo, Consolas, monospace; color: #f1f1f1;
+  background: rgba(10, 10, 16, 0.65); padding: 1px 6px; border-radius: 3px;
+  border: 1px solid rgba(160, 160, 180, 0.35); white-space: nowrap;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.85); pointer-events: none;
+  letter-spacing: 0.02em; user-select: none; }
+.label-structure { font-size: 10px; opacity: 0.92; }
+.label-axis { font-weight: 600; padding: 0 4px; opacity: 0.6;
+  background: transparent; border-color: transparent; }
+.label-sgx { color: #ff6b6b; }
+.label-sgy { color: #6bff6b; }
+.label-sgz { color: #6b9bff; }
+.label-mw { font-size: 10px; color: #ffd54f; border-color: rgba(255, 213, 79, 0.5); }

@@ -12,7 +12,7 @@ import { buildHud } from './hud/hud.js';
 import { buildColorRampPanel } from './hud/colorRampUi.js';
 
 const canvas = document.getElementById('scene');
-const { renderer, scene, camera, controls } = createScene(canvas);
+const { renderer, labelRenderer, scene, camera, controls } = createScene(canvas);
 
 async function tryLoad(url, stride) {
   try {
@@ -96,6 +96,7 @@ async function tryLoad(url, stride) {
     flyTo.tick();
     controls.update();
     renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
   });
 
   console.log(`loaded 2MRS=${twomrs.count} CF4=${cf4.count} filaments=${filaments.count}`);

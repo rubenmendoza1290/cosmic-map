@@ -1,10 +1,25 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+function makeLabel(text, className = 'label') {
+  const div = document.createElement('div');
+  div.className = className;
+  div.textContent = text;
+  return new CSS2DObject(div);
+}
 
 export function createScene(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const labelRenderer = new CSS2DRenderer();
+  labelRenderer.setSize(window.innerWidth, window.innerHeight);
+  labelRenderer.domElement.style.position = 'absolute';
+  labelRenderer.domElement.style.inset = '0';
+  labelRenderer.domElement.style.pointerEvents = 'none';
+  document.body.insertBefore(labelRenderer.domElement, document.getElementById('hud'));
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000004);
@@ -20,7 +35,19 @@ export function createScene(canvas) {
   controls.maxDistance = 1e8;
   controls.target.set(0, 0, 0);
 
-  scene.add(new THREE.AxesHelper(50));
+  const axes = new THREE.AxesHelper(50);
+  scene.add(axes);
+
+  const sgxLabel = makeLabel('SGX', 'label label-axis label-sgx');
+  sgxLabel.position.set(52, 0, 0);
+  scene.add(sgxLabel);
+  const sgyLabel = makeLabel('SGY', 'label label-axis label-sgy');
+  sgyLabel.position.set(0, 52, 0);
+  scene.add(sgyLabel);
+  const sgzLabel = makeLabel('SGZ', 'label label-axis label-sgz');
+  sgzLabel.position.set(0, 0, 52);
+  scene.add(sgzLabel);
+
   const milkyWay = new THREE.Mesh(
     new THREE.SphereGeometry(0.5, 16, 16),
     new THREE.MeshBasicMaterial({ color: 0xffffff }),
@@ -28,11 +55,16 @@ export function createScene(canvas) {
   milkyWay.name = 'milky_way';
   scene.add(milkyWay);
 
+  const mwLabel = makeLabel('Milky Way', 'label label-mw');
+  mwLabel.position.set(0, 1.5, 0);
+  milkyWay.add(mwLabel);
+
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    labelRenderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  return { renderer, scene, camera, controls };
+  return { renderer, labelRenderer, scene, camera, controls };
 }

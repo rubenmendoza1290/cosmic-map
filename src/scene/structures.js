@@ -1,4 +1,13 @@
 import * as THREE from 'three';
+import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+function makeLabel(text, color) {
+  const div = document.createElement('div');
+  div.className = 'label label-structure';
+  div.textContent = text;
+  if (color) div.style.borderColor = color;
+  return new CSS2DObject(div);
+}
 
 export async function loadStructures(url) {
   const r = await fetch(url);
@@ -44,6 +53,11 @@ export function createStructuresGroup(spec) {
     mesh.position.set(...s.center_mpc);
     mesh.name = s.id;
     mesh.userData = s;
+
+    const label = makeLabel(s.name, s.color);
+    label.position.set(0, 0, 0);
+    mesh.add(label);
+
     group.add(mesh);
     meshes[s.id] = mesh;
   }
