@@ -19,6 +19,7 @@ export function createScene(canvas) {
   labelRenderer.domElement.style.position = 'absolute';
   labelRenderer.domElement.style.inset = '0';
   labelRenderer.domElement.style.pointerEvents = 'none';
+  labelRenderer.domElement.style.zIndex = '0';
   document.body.insertBefore(labelRenderer.domElement, document.getElementById('hud'));
 
   const scene = new THREE.Scene();

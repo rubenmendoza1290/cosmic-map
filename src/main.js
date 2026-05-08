@@ -3,6 +3,7 @@ import { loadCatalogBinary } from './data/loader.js';
 import { createGalaxyPoints, recolorPoints, resizePoints } from './scene/galaxies.js';
 import { createFilamentMesh } from './scene/filaments.js';
 import { loadStructures, createStructuresGroup } from './scene/structures.js';
+import { createStructureLabelScaler } from './scene/structureLabelScale.js';
 import { createCmbSkybox } from './scene/cmbSkybox.js';
 import { createPicker } from './interaction/picking.js';
 import { attachCoordReadout } from './interaction/coordReadout.js';
@@ -53,6 +54,7 @@ async function tryLoad(url, stride) {
 
   const { group: structureGroup, labelDivs } = createStructuresGroup(spec, onLabelClick);
   scene.add(structureGroup);
+  const updateStructureLabels = createStructureLabelScaler(spec, labelDivs);
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -121,6 +123,7 @@ async function tryLoad(url, stride) {
   renderer.setAnimationLoop(() => {
     flyTo.tick();
     controls.update();
+    updateStructureLabels(camera, renderer);
     renderer.render(scene, camera);
     labelRenderer.render(scene, camera);
   });

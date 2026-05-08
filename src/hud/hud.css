@@ -7,7 +7,8 @@ html, body { margin: 0; padding: 0; height: 100%; background: #000; color: #ddd;
 
 .panel { position: fixed; top: 16px; left: 16px; padding: 12px 14px;
   background: rgba(10, 10, 16, 0.78); border: 1px solid #2a2a3a;
-  border-radius: 8px; min-width: 260px; max-width: 320px; backdrop-filter: blur(6px); }
+  border-radius: 8px; min-width: 260px; max-width: 320px; backdrop-filter: blur(6px);
+  z-index: 50; }
 .panel h1 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.1em; color: #a8c0ff; }
 .panel hr { border: none; border-top: 1px solid #2a2a3a; margin: 8px 0; }
 .row { font-size: 12px; margin: 4px 0; display: flex; align-items: center; gap: 6px; }
@@ -29,13 +30,20 @@ button:hover { background: #1c1c28; }
   border: 1px solid rgba(160, 160, 180, 0.35); white-space: nowrap;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.85); pointer-events: none;
   letter-spacing: 0.02em; user-select: none; }
-.label-structure { font-size: 10px; opacity: 0.92; pointer-events: auto; cursor: pointer;
-  transition: background 0.15s, opacity 0.15s, transform 0.15s; }
+.label-structure { font-size: 10px; opacity: 0; pointer-events: auto; cursor: pointer;
+  transition: background 0.15s, transform 0.15s; will-change: font-size, opacity; }
 .label-structure:hover { background: rgba(40, 40, 60, 0.95); opacity: 1; transform: scale(1.06); }
 .label-structure.active { background: rgba(255, 235, 59, 0.18); opacity: 1; }
 #highlight-readout { color: #ffeb3b; min-height: 14px; }
 
 .legend { top: 16px; left: auto; right: 16px; min-width: 230px; max-width: 270px; }
+.legend h1 { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 6px; }
+.legend h1:hover { color: #cbe0ff; }
+.legend-caret { display: inline-block; transition: transform 0.15s; font-size: 11px; }
+.legend.collapsed .legend-caret { transform: rotate(-90deg); }
+.legend.collapsed .legend-body { display: none; }
+.legend.collapsed { min-width: 0; }
+.legend.collapsed h1 { margin: 0; }
 .legend-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 11px; line-height: 1.3; }
 .legend-row em { color: #8a8aa0; font-style: normal; font-size: 10px; }
 .sw { display: inline-block; flex: 0 0 auto; }
