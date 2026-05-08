@@ -16,6 +16,7 @@ const TPL = `
   <ul id="search-results"></ul>
   <hr/>
   <div class="row" id="coord-readout">SGX: --  SGY: --  SGZ: --</div>
+  <div class="row" id="highlight-readout"></div>
   <div class="row"><button id="ruler-toggle">Ruler: off</button> <span id="ruler-readout"></span></div>
 </div>
 <div id="tooltip" class="tooltip" hidden></div>
@@ -71,5 +72,6 @@ export function buildHud({ scene, recolor, resize, structures, flyTo, ruler }) {
       t.textContent = text;
     },
     setRulerReadout: (text) => { document.getElementById('ruler-readout').textContent = text; },
+    setHighlightReadout: (text) => { document.getElementById('highlight-readout').textContent = text || ''; },
   };
 }

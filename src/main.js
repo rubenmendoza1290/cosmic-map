@@ -8,6 +8,7 @@ import { createPicker } from './interaction/picking.js';
 import { attachCoordReadout } from './interaction/coordReadout.js';
 import { createFlyTo } from './interaction/flyTo.js';
 import { createRuler } from './scene/ruler.js';
+import { createHighlighter } from './interaction/highlight.js';
 import { buildHud } from './hud/hud.js';
 import { buildColorRampPanel } from './hud/colorRampUi.js';
 
@@ -35,8 +36,30 @@ async function tryLoad(url, stride) {
   if (cf4.count) scene.add(createGalaxyPoints(cf4, { name: 'cf4', size: 1.5, opacity: 0.7 }));
   if (filaments.count) scene.add(createFilamentMesh(filaments));
 
-  const { group: structureGroup } = createStructuresGroup(spec);
+  const highlighter = createHighlighter({ scene, twomrs, cf4 });
+
+  function onLabelClick(structure) {
+    const count = highlighter.setStructure(structure);
+    Object.entries(labelDivs).forEach(([id, div]) => {
+      div.classList.toggle('active', id === highlighter.currentId());
+    });
+    if (count === null) {
+      hud.setHighlightReadout('');
+    } else {
+      hud.setHighlightReadout(`${structure.name}: ${count} galaxies highlighted`);
+    }
+  }
+
+  const { group: structureGroup, labelDivs } = createStructuresGroup(spec, onLabelClick);
   scene.add(structureGroup);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      highlighter.clear();
+      Object.values(labelDivs).forEach((div) => div.classList.remove('active'));
+      hud.setHighlightReadout('');
+    }
+  });
 
   scene.add(createCmbSkybox('/textures/wmap_ilc.png'));
 

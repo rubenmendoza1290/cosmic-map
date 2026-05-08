@@ -29,7 +29,11 @@ button:hover { background: #1c1c28; }
   border: 1px solid rgba(160, 160, 180, 0.35); white-space: nowrap;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.85); pointer-events: none;
   letter-spacing: 0.02em; user-select: none; }
-.label-structure { font-size: 10px; opacity: 0.92; }
+.label-structure { font-size: 10px; opacity: 0.92; pointer-events: auto; cursor: pointer;
+  transition: background 0.15s, opacity 0.15s, transform 0.15s; }
+.label-structure:hover { background: rgba(40, 40, 60, 0.95); opacity: 1; transform: scale(1.06); }
+.label-structure.active { background: rgba(255, 235, 59, 0.18); opacity: 1; }
+#highlight-readout { color: #ffeb3b; min-height: 14px; }
 .label-axis { font-weight: 600; padding: 0 4px; opacity: 0.6;
   background: transparent; border-color: transparent; }
 .label-sgx { color: #ff6b6b; }

@@ -1,12 +1,18 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-function makeLabel(text, color) {
+function makeLabel(text, color, onClick) {
   const div = document.createElement('div');
   div.className = 'label label-structure';
   div.textContent = text;
   if (color) div.style.borderColor = color;
-  return new CSS2DObject(div);
+  if (onClick) {
+    div.addEventListener('click', (e) => {
+      e.stopPropagation();
+      onClick();
+    });
+  }
+  return { obj: new CSS2DObject(div), div };
 }
 
 export async function loadStructures(url) {
@@ -15,10 +21,11 @@ export async function loadStructures(url) {
   return r.json();
 }
 
-export function createStructuresGroup(spec) {
+export function createStructuresGroup(spec, onLabelClick = null) {
   const group = new THREE.Group();
   group.name = 'structures';
   const meshes = {};
+  const labelDivs = {};
 
   for (const s of spec.structures) {
     if (s.id === 'milky_way') continue;
@@ -54,13 +61,18 @@ export function createStructuresGroup(spec) {
     mesh.name = s.id;
     mesh.userData = s;
 
-    const label = makeLabel(s.name, s.color);
+    const { obj: label, div: labelDiv } = makeLabel(
+      s.name,
+      s.color,
+      onLabelClick ? () => onLabelClick(s) : null,
+    );
     label.position.set(0, 0, 0);
     mesh.add(label);
+    labelDivs[s.id] = labelDiv;
 
     group.add(mesh);
     meshes[s.id] = mesh;
   }
 
-  return { group, meshes };
+  return { group, meshes, labelDivs };
 }
