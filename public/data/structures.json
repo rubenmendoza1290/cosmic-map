@@ -1,0 +1,134 @@
+{
+  "version": "1.0",
+  "frame": "supergalactic_cartesian_mpc",
+  "cosmology": "Planck2018 H0=67.4 Om=0.315",
+  "structures": [
+    {
+      "id": "milky_way",
+      "name": "Milky Way",
+      "type": "galaxy",
+      "shape": "point",
+      "center_mpc": [0, 0, 0],
+      "radius_mpc": 0.05,
+      "color": "#ffffff",
+      "citation": "origin of frame"
+    },
+    {
+      "id": "virgo_cluster",
+      "name": "Virgo Cluster",
+      "type": "cluster",
+      "shape": "sphere",
+      "center_mpc": [-2.2, 11.2, 12.0],
+      "radius_mpc": 2.2,
+      "color": "#5fb1ff",
+      "citation": "Mei+2007"
+    },
+    {
+      "id": "great_attractor",
+      "name": "Great Attractor (Norma-Hydra-Centaurus)",
+      "type": "supercluster",
+      "shape": "sphere",
+      "center_mpc": [-46, 19, -3],
+      "radius_mpc": 25,
+      "color": "#ff8a65",
+      "citation": "Lynden-Bell+1988"
+    },
+    {
+      "id": "laniakea",
+      "name": "Laniakea Supercluster",
+      "type": "supercluster",
+      "shape": "ellipsoid",
+      "center_mpc": [-40, 20, 0],
+      "semi_axes_mpc": [80, 80, 60],
+      "rotation_deg": [0, 0, 0],
+      "color": "#26c6da",
+      "citation": "Tully+2014",
+      "detailed": true
+    },
+    {
+      "id": "shapley",
+      "name": "Shapley Supercluster",
+      "type": "supercluster",
+      "shape": "sphere",
+      "center_mpc": [-130, 75, -10],
+      "radius_mpc": 35,
+      "color": "#ab47bc",
+      "citation": "Shapley1930; Proust+2006"
+    },
+    {
+      "id": "perseus_pisces",
+      "name": "Perseus-Pisces Supercluster",
+      "type": "supercluster",
+      "shape": "sphere",
+      "center_mpc": [60, -30, -25],
+      "radius_mpc": 30,
+      "color": "#ffb74d",
+      "citation": "Haynes+1986"
+    },
+    {
+      "id": "coma_cluster",
+      "name": "Coma Cluster",
+      "type": "cluster",
+      "shape": "sphere",
+      "center_mpc": [0, 70, 70],
+      "radius_mpc": 3,
+      "color": "#80deea",
+      "citation": "Abell1958"
+    },
+    {
+      "id": "hercules_supercluster",
+      "name": "Hercules Supercluster",
+      "type": "supercluster",
+      "shape": "sphere",
+      "center_mpc": [110, 60, 80],
+      "radius_mpc": 30,
+      "color": "#f06292",
+      "citation": "Einasto+2001"
+    },
+    {
+      "id": "bootes_void",
+      "name": "Bootes Void",
+      "type": "void",
+      "shape": "sphere",
+      "center_mpc": [55, 165, 145],
+      "radius_mpc": 50,
+      "color": "#424242",
+      "wireframe": true,
+      "citation": "Kirshner+1981"
+    },
+    {
+      "id": "sloan_great_wall",
+      "name": "Sloan Great Wall",
+      "type": "filament",
+      "shape": "ellipsoid",
+      "center_mpc": [70, 200, -30],
+      "semi_axes_mpc": [220, 60, 30],
+      "rotation_deg": [0, 0, 30],
+      "color": "#ffee58",
+      "citation": "Gott+2005"
+    },
+    {
+      "id": "quipu",
+      "name": "Quipu Superstructure",
+      "type": "filament",
+      "shape": "ellipsoid",
+      "center_mpc": [-150, -50, -120],
+      "semi_axes_mpc": [200, 60, 60],
+      "rotation_deg": [10, 25, 0],
+      "color": "#ff6f00",
+      "citation": "Bohringer+2025",
+      "detailed": true
+    },
+    {
+      "id": "hercules_corona_borealis_wall",
+      "name": "Hercules-Corona Borealis Great Wall",
+      "type": "filament",
+      "shape": "ellipsoid",
+      "center_mpc": [800, 1200, 1000],
+      "semi_axes_mpc": [3000, 600, 400],
+      "rotation_deg": [0, 0, 0],
+      "color": "#aed581",
+      "citation": "Horvath+2014"
+    }
+  ]
+}

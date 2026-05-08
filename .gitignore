@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+preprocess/.venv/
+preprocess/__pycache__/
+preprocess/shared/__pycache__/
+data/raw/
+*.pyc
+.DS_Store
